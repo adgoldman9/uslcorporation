@@ -167,7 +167,7 @@ optional — it is not required for the site to work.
   Desktop-width verification of the live production site has been completed.
 - **The original Wix contact form is not reproduced**, by design — see the Contact
   page and the controlled-data section above.
-- **NAICS codes (336413) and PSC codes (R425, J015)** on the Capabilities page were
+- **NAICS codes (541330, 541370, 541340, 541690, 336413) and PSC codes (R425, J015)** on the Capabilities page were
   verified against the live Wix capability-statement image and are reproduced
   exactly, with no additions or inferred codes.
 - **No DMARC record** exists on the domain (pre-existing gap, flagged above, out of
