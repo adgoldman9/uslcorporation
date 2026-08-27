@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact | USL</title>
-<meta name="description" content="Contact USL — phone, email, and LinkedIn. Do not submit controlled technical data through this public website.">
+<meta name="description" content="Contact USL through a secure browser-based inquiry form. Do not submit controlled technical data through this public website.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; frame-src 'none'; object-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; upgrade-insecure-requests">
 <link rel="icon" href="assets/images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Maitree:wght@400;700&family=Black+Ops+One&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20260726-contact-form">
 </head>
 <body class="page-contact">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -32,27 +34,24 @@
       </li>
       <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html" aria-current="page">Contact</a></li>
+      <li><a class="nav-supplier-portal" href="supplier-portal/">Supplier Portal</a></li>
     </ul>
   </nav>
 </header>
 
 <main id="main-content">
   <h1>Contact</h1>
-  <p class="subtext">Feel free to reach out to us. We'll respond as soon as we can.</p>
+  <p class="subtext">Tell us how we can help. USL will review your inquiry and respond through an appropriate business channel.</p>
 
   <div class="contact-warning" role="note">
     <strong>Important:</strong>
     Do not submit controlled technical data, CUI, ITAR-controlled information, export-controlled files, proprietary drawings, or other sensitive information through this public website. Contact USL to arrange an approved secure transfer method.
   </div>
 
-  <div class="contact-info">
+  <div class="contact-info" aria-label="Other ways to connect">
     <div class="contact-info-block">
       <h2>Phone</h2>
       <p>480-567-6177</p>
-    </div>
-    <div class="contact-info-block">
-      <h2>Email</h2>
-      <p><a href="mailto:andrew.goldman@uslcorporation.com">andrew.goldman@uslcorporation.com</a></p>
     </div>
     <div class="contact-info-block">
       <h2>Social Media</h2>
@@ -60,13 +59,75 @@
     </div>
   </div>
 
-  <p>
-    <a class="mailto-cta" href="mailto:andrew.goldman@uslcorporation.com?subject=Website%20Inquiry">Email USL</a>
-  </p>
+  <section class="contact-form-panel" aria-labelledby="contact-form-heading">
+    <h2 id="contact-form-heading">Business inquiry</h2>
+    <p class="form-intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">required</span> are required.</p>
 
-  <p style="margin-top:32px; font-size:14px; color:#444;">
-    This site's original contact form (Wix-hosted) is not available on the static version of this website; please use the email address above to reach USL directly.
-  </p>
+    <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+    <form id="contact-form" class="contact-form" action="contact-submit.php" method="post" novalidate>
+      <input type="hidden" id="csrf-token" name="csrf_token" value="">
+
+      <div class="honeypot-field" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="first-name">First name <span aria-hidden="true">*</span></label>
+          <input type="text" id="first-name" name="first_name" required maxlength="80" autocomplete="given-name">
+        </div>
+
+        <div class="form-field">
+          <label for="last-name">Last name <span aria-hidden="true">*</span></label>
+          <input type="text" id="last-name" name="last_name" required maxlength="80" autocomplete="family-name">
+        </div>
+
+        <div class="form-field form-field-wide">
+          <label for="company">Company or agency</label>
+          <input type="text" id="company" name="company" maxlength="120" autocomplete="organization">
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" inputmode="tel">
+        </div>
+
+        <div class="form-field form-field-wide">
+          <label for="inquiry-type">Inquiry type <span aria-hidden="true">*</span></label>
+          <select id="inquiry-type" name="inquiry_type" required>
+            <option value="">Select an inquiry type</option>
+            <option>Government contracting opportunity</option>
+            <option>Engineering or manufacturing request</option>
+            <option>Supplier or subcontractor inquiry</option>
+            <option>SAR support</option>
+            <option>General business inquiry</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-field form-field-wide">
+          <label for="message">Message <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required maxlength="4000" rows="8" aria-describedby="message-help"></textarea>
+          <p class="field-help" id="message-help">Do not include drawings, attachments, technical data, or sensitive information. Maximum 4,000 characters.</p>
+        </div>
+      </div>
+
+      <div class="acknowledgement-field">
+        <input type="checkbox" id="acknowledgement" name="acknowledgement" value="yes" required>
+        <label for="acknowledgement">I confirm that this submission does not contain CUI, ITAR-controlled data, export-controlled files, proprietary drawings, source-selection information, or other sensitive material.</label>
+      </div>
+
+      <button class="contact-submit" type="submit" disabled>Submit inquiry</button>
+      <p class="form-availability" id="form-availability">Secure submission is unavailable until the server-side delivery endpoint is deployed.</p>
+    </form>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -74,5 +135,6 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/contact-form.js"></script>
 </body>
 </html>
