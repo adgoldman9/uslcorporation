@@ -434,7 +434,19 @@ li { margin-bottom: 6px; }
   .site-nav.open { display: block; }
   .nav-toggle { display: inline-block; }
   .site-nav ul { flex-direction: column; }
-  .site-nav .nav-dropdown-menu { position: static; border: none; transform: none; }
+  .site-nav .nav-dropdown-menu,
+  .site-nav .nav-dropdown:hover .nav-dropdown-menu,
+  .site-nav .nav-dropdown:focus-within .nav-dropdown-menu {
+    display: none;
+    position: static;
+    border: none;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+  .site-nav .nav-dropdown.open .nav-dropdown-menu { display: block; }
   .nav-dropdown-menu a { padding-left: 40px; }
   .site-nav a.nav-supplier-portal { margin-left: 0; }
 }
