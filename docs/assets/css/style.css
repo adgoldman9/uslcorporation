@@ -10,6 +10,18 @@
   --font-nav: 'Barlow', sans-serif;                      /* nav items (DIN Neuzeit Grotesk substitute) */
   --font-body: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; /* body / Helvetica-Avenir substitute */
 
+  --color-portal-filled-bg: #000000;
+  --color-portal-filled-text: #ffffff;
+  --color-portal-filled-border: #000000;
+  --color-portal-filled-hover: #1a1a1a;
+  --color-portal-filled-active: #333333;
+  --color-portal-outline-bg: #ffffff;
+  --color-portal-outline-text: #000000;
+  --color-portal-outline-border: #000000;
+  --color-portal-outline-hover: #f2f2f2;
+  --color-portal-outline-active: #e5e5e5;
+  --color-portal-focus: #f3b61f;
+
   --color-bg: #ffffff;
   --color-text: #000000;
   --color-nav-active-bg: #323232;
@@ -163,14 +175,22 @@ a { color: inherit; }
 
 .site-nav a.nav-supplier-portal {
   margin-left: 8px;
-  background: #173f73;
-  color: #ffffff;
+  background: var(--color-portal-filled-bg);
+  color: var(--color-portal-filled-text);
   font-weight: 600;
 }
 
-.site-nav a.nav-supplier-portal:hover,
+.site-nav a.nav-supplier-portal:hover {
+  background: var(--color-portal-filled-hover);
+}
+
+.site-nav a.nav-supplier-portal:active {
+  background: var(--color-portal-filled-active);
+}
+
 .site-nav a.nav-supplier-portal:focus {
-  background: #0f2f59;
+  outline: 3px solid var(--color-portal-focus);
+  outline-offset: 2px;
 }
 
 /* ---------- Main content ---------- */

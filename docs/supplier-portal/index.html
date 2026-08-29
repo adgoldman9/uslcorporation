@@ -16,10 +16,14 @@
   .portal-card h1 { margin:0 0 12px; font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.12; }
   .portal-purpose { font-size:1.08rem; margin:0 auto 28px; max-width:520px; }
   .portal-actions { display:grid; gap:13px; margin:0 auto 26px; max-width:430px; }
-  .portal-action { display:block; padding:14px 18px; border-radius:8px; font-weight:700; text-decoration:none; border:2px solid #173f73; }
-  .portal-action.primary { background:#173f73; color:#fff; }
-  .portal-action.secondary { background:#fff; color:#173f73; }
-  .portal-action:hover, .portal-action:focus { outline:3px solid #f3b61f; outline-offset:2px; }
+  .portal-action { display:block; padding:14px 18px; border-radius:8px; font-weight:700; text-decoration:none; border:2px solid var(--color-portal-filled-border); }
+  .portal-action.primary { background:var(--color-portal-filled-bg); color:var(--color-portal-filled-text); }
+  .portal-action.primary:hover { background:var(--color-portal-filled-hover); }
+  .portal-action.primary:active { background:var(--color-portal-filled-active); }
+  .portal-action.secondary { background:var(--color-portal-outline-bg); color:var(--color-portal-outline-text); border-color:var(--color-portal-outline-border); }
+  .portal-action.secondary:hover { background:var(--color-portal-outline-hover); }
+  .portal-action.secondary:active { background:var(--color-portal-outline-active); }
+  .portal-action:focus { outline:3px solid var(--color-portal-focus); outline-offset:2px; }
   .portal-note { margin:0; color:#4c596e; font-size:.96rem; }
   .portal-security { margin-top:28px; padding-top:20px; border-top:1px solid #d8dee8; font-size:.9rem; color:#526075; }
   .portal-home { display:inline-block; margin-top:18px; color:#173f73; }
