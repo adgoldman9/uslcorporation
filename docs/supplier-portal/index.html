@@ -7,12 +7,13 @@
 <title>USL Supplier Portal | Secure File Exchange</title>
 <meta name="description" content="Secure sign-in and access-request entry for the USL supplier file exchange.">
 <link rel="icon" href="../assets/images/logo.jpg">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261127-logo-70">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261127-logo-readable">
 <style>
   body { background:#f3f5f7; color:#172033; }
   .portal-shell { min-height:100vh; display:grid; place-items:center; padding:32px 18px; }
   .portal-card { width:min(680px,100%); background:#fff; border:1px solid #d8dee8; border-radius:14px; box-shadow:0 18px 48px rgba(18,35,64,.12); padding:42px; text-align:center; }
-  .portal-logo { width:62px; height:62px; object-fit:cover; border-radius:8px; margin:0 auto 20px; }
+  .portal-logo-frame { position:relative; width:68px; height:62px; overflow:hidden; border-radius:8px; margin:0 auto 20px; }
+  .portal-logo { position:absolute; width:182%; max-width:none; height:auto; left:50%; top:50%; transform:translate(-48%,-44%); }
   .portal-card h1 { margin:0 0 12px; font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.12; }
   .portal-purpose { font-size:1.08rem; margin:0 auto 28px; max-width:520px; }
   .portal-actions { display:grid; gap:13px; margin:0 auto 26px; max-width:430px; }
@@ -34,7 +35,7 @@
 <a class="skip-link" href="#portal-main">Skip to main content</a>
 <main class="portal-shell" id="portal-main">
   <section class="portal-card" aria-labelledby="portal-title">
-    <img class="portal-logo" src="../assets/images/logo.jpg" alt="USL logo">
+    <div class="portal-logo-frame"><img class="portal-logo" src="../assets/images/logo.jpg" alt="USL logo"></div>
     <h1 id="portal-title">USL Supplier Portal</h1>
     <p class="portal-purpose">Secure supplier collaboration and file exchange.</p>
     <nav class="portal-actions" aria-label="Portal access">
