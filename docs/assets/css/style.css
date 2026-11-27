@@ -87,7 +87,7 @@ a { color: inherit; }
 }
 
 .site-logo img {
-  height: 48px;
+  height: 128px;
   width: auto;
 }
 
@@ -475,8 +475,33 @@ li { margin-bottom: 6px; }
   main { padding: 32px 16px 48px; }
   h1 { font-size: 26px; }
   .site-header { padding: 12px 16px; }
+  .site-logo img { height: 96px; }
   .contact-info { gap: 24px; }
   .contact-form-panel { padding: 24px 18px; }
   .form-grid { grid-template-columns: 1fr; }
   .form-field-wide { grid-column: auto; }
 }
+
+/* RCS extends the existing USL type, color and responsive navigation system. */
+.rcs-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; padding: 8px 0 28px; }
+.rcs-hero h1 { font-family: var(--font-headline-serif); font-size: clamp(30px, 4vw, 44px); letter-spacing: -.025em; }
+.rcs-eyebrow, .rcs-step { font-family: var(--font-nav); font-weight: 600; letter-spacing: .09em; font-size: 13px; }
+.rcs-tagline { font-weight: 700; font-size: 18px; }
+.rcs-hero figure { margin: 0; }
+.rcs-hero figure img { border: 1px solid #dedede; width: 100%; }
+.rcs-hero figcaption { font-size: 14px; margin-top: 10px; color: #444; }
+.rcs-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.rcs-button { display: inline-block; padding: 12px 18px; text-decoration: none; font-weight: 700; background: #000; color: #fff; border: 2px solid #000; }
+.rcs-button-outline { background: #fff; color: #000; }
+.rcs-button:hover { background: #333; color: #fff; }
+.rcs-button:focus-visible { outline: 3px solid var(--color-portal-focus); outline-offset: 3px; }
+.rcs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.rcs-grid article { border: 1px solid #d5d5d5; border-top: 4px solid #000; padding: 24px; }
+.rcs-grid h3 { margin: 0 0 12px; font-size: 21px; }
+.rcs-grid article p:last-child { margin-bottom: 0; }
+.rcs-delivery { margin-top: 40px; padding: 4px 0; }
+.rcs-delivery li { padding-bottom: 10px; }
+.rcs-cta { margin: 40px 0; padding: 28px; background: #f3f3f3; border-left: 4px solid #000; }
+.rcs-cta h2 { margin-top: 0; font-size: 25px; }
+.rcs-data-note { font-size: 14px; color: #444; margin-top: 18px; }
+@media (max-width: 760px) { .rcs-hero, .rcs-grid { grid-template-columns: 1fr; } .rcs-hero figure { max-width: 580px; } }

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Maitree:wght@400;700&family=Black+Ops+One&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20260829-button-color">
+<link rel="stylesheet" href="assets/css/style.css?v=20261127-rcs-logo">
 </head>
 <body class="page-contact">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -29,6 +29,7 @@
         <ul class="nav-dropdown-menu">
           <li><a href="aerospace-defense.html">Aerospace &amp; Defense</a></li>
           <li><a href="products-services.html">Products and Services</a></li>
+          <li><a href="rapid-component-solutions.html">Rapid Component Solutions</a></li>
           <li><a href="capabilities.html">Capabilities</a></li>
         </ul>
       </li>
@@ -85,12 +86,12 @@
         </div>
 
         <div class="form-field form-field-wide">
-          <label for="company">Company or agency</label>
-          <input type="text" id="company" name="company" maxlength="120" autocomplete="organization">
+          <label for="company">Company or agency <span aria-hidden="true">*</span></label>
+          <input type="text" id="company" name="company" required maxlength="120" autocomplete="organization">
         </div>
 
         <div class="form-field">
-          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <label for="email">Business email <span aria-hidden="true">*</span></label>
           <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
         </div>
 
@@ -105,6 +106,7 @@
             <option value="">Select an inquiry type</option>
             <option>Government contracting opportunity</option>
             <option>Engineering or manufacturing request</option>
+            <option>Rapid Component Solutions (RCS)</option>
             <option>Supplier or subcontractor inquiry</option>
             <option>SAR support</option>
             <option>General business inquiry</option>
@@ -112,10 +114,14 @@
           </select>
         </div>
 
-        <div class="form-field form-field-wide">
-          <label for="message">Message <span aria-hidden="true">*</span></label>
-          <textarea id="message" name="message" required maxlength="4000" rows="8" aria-describedby="message-help"></textarea>
-          <p class="field-help" id="message-help">Do not include drawings, attachments, technical data, or sensitive information. Maximum 4,000 characters.</p>
+        <div class="form-field"><label for="rcs-service">Requested RCS service</label><select id="rcs-service" name="rcs_service"><option value="">Select a service, if applicable</option><option>Rapid Parts Digitization</option><option>Rapid Engineering</option><option>Rapid Prototyping</option><option>Rapid Manufacturing</option><option>Help determining the pathway</option></select></div>
+<div class="form-field"><label for="estimated-quantity">Estimated production quantity</label><input id="estimated-quantity" name="estimated_quantity" type="number" min="1" step="1" max="1000000000"></div>
+<div class="form-field"><label for="required-delivery">Required delivery date</label><input id="required-delivery" name="required_delivery" type="date"></div>
+<div class="form-field form-field-wide"><label for="component-description">Non-sensitive component description</label><textarea id="component-description" name="component_description" maxlength="700" rows="3" aria-describedby="message-help"></textarea></div>
+<div class="form-field form-field-wide">
+          <label for="message">Additional non-sensitive comments <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required maxlength="700" rows="8" aria-describedby="message-help"></textarea>
+          <p class="field-help" id="message-help">Do not include drawings, attachments, technical data, or sensitive information. Maximum 700 characters.</p>
         </div>
       </div>
 
@@ -125,13 +131,15 @@
       </div>
 
       <button class="contact-submit" type="submit" disabled>Submit inquiry</button>
-      <p class="form-availability" id="form-availability">Secure submission is unavailable until the server-side delivery endpoint is deployed.</p>
+      <p class="form-availability" id="form-availability">Online submission is currently unavailable. Use the button below to prepare an inquiry in your own email application. Review it before sending; USL has not received it until you send it.</p>
+      <button class="contact-submit" type="button" id="compose-inquiry" disabled>Prepare inquiry in my email app</button>
+      <p><a href="mailto:andrew.goldman@uslcorporation.com?subject=USL%20RCS%20inquiry">Or open a blank email to USL</a> · (480) 567-6177</p>
     </form>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p>&copy; 2026 USL LLC. All rights reserved.</p>
+  <p>&copy; 2026 USL. All rights reserved.</p>
 </footer>
 
 <script src="assets/js/main.js"></script>
